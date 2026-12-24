@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "start": "deno run --allow-env=HOMEASSISTANT_URL,HOMEASSISTANT_TOKEN,SUPERVISOR_TOKEN --allow-net server.ts"
+  },
+  "imports": {
+    "@modelcontextprotocol/sdk/server/index.js": "npm:@modelcontextprotocol/sdk@1.32.2/server/index.js",
+    "@modelcontextprotocol/sdk/server/stdio.js": "npm:@modelcontextprotocol/sdk@1.32.2/server/stdio.js",
+    "@modelcontextprotocol/sdk/types.js": "npm:@modelcontextprotocol/sdk@1.32.2/types.js"
+  }
+}
