@@ -1,1 +1,3 @@
-/target\n.env\n.envrc\n
+/target
+.env
+.envrc
