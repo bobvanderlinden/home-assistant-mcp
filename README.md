@@ -1,6 +1,6 @@
 # Home Assistant MCP server
 
-An MCP server (stdio) for Home Assistant with two tools:
+An MCP server for Home Assistant with two tools:
 
 - `websocket_command`: send a command to the
   [WebSocket API](https://developers.home-assistant.io/docs/api/websocket) and
@@ -21,41 +21,50 @@ the best reference for the undocumented commands.
 Errors from Home Assistant come back as tool errors with Home Assistant's
 message.
 
+It is written in Rust with [rmcp](https://github.com/modelcontextprotocol/rust-sdk)
+to use little memory: about 3 MB resident when idle, and about 17 MB after
+handling a 1.5 MB entity registry.
+
+## Build
+
+```sh
+cargo build --release   # target/release/home-assistant-mcp
+```
+
 ## Run
 
-It runs on Deno 2 and reads `HOMEASSISTANT_URL` (for example
-`http://homeassistant.local:8123`) and `HOMEASSISTANT_TOKEN` (a long-lived
-access token, Profile → Security) from the environment. In an add-on,
-`SUPERVISOR_TOKEN` works too.
+`HOMEASSISTANT_URL` is Home Assistant's address, for example
+`http://homeassistant.local:8123`; `https://` works too.
+
+### stdio
+
+With a long-lived access token (Profile → Security) in `HOMEASSISTANT_TOKEN`
+(in an add-on, `SUPERVISOR_TOKEN` works too):
 
 ```json
 {
   "mcpServers": {
     "home-assistant": {
-      "command": "deno",
-      "args": [
-        "run",
-        "--config=/path/to/home-assistant-mcp/deno.json",
-        "--allow-env=HOMEASSISTANT_URL,HOMEASSISTANT_TOKEN,SUPERVISOR_TOKEN",
-        "--allow-net",
-        "/path/to/home-assistant-mcp/server.ts"
-      ]
+      "command": "/path/to/home-assistant-mcp",
+      "env": { "HOMEASSISTANT_URL": "http://homeassistant.local:8123" }
     }
   }
 }
 ```
 
-Or with Claude Code:
+### Streamable HTTP
 
 ```sh
-claude mcp add --transport stdio home-assistant -- \
-  deno run --config="$PWD/deno.json" \
-  --allow-env=HOMEASSISTANT_URL,HOMEASSISTANT_TOKEN,SUPERVISOR_TOKEN \
-  --allow-net "$PWD/server.ts"
+home-assistant-mcp --http 127.0.0.1:8091
 ```
 
-`--allow-net` can be narrowed to your Home Assistant host, for example
-`--allow-net=homeassistant.local:8123`.
+It answers MCP at any path (`/mcp`, say), statelessly, with JSON responses.
+Without `HOMEASSISTANT_TOKEN`, each request's `Authorization: Bearer` token is
+passed on to Home Assistant, so a gateway in front of it can hold the token.
+
+It accepts only requests for `localhost`, `127.0.0.1` and `::1`; set
+`MCP_ALLOWED_HOSTS` (comma-separated hosts or `host:port`) to serve other
+names.
 
 ## Permissions
 
