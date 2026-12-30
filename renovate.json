@@ -3,6 +3,10 @@
   "extends": [
     "config:recommended"
   ],
+  "nix": {
+    "enabled": true,
+    "minimumReleaseAge": null
+  },
   "automerge": true,
   "platformAutomerge": false,
   "minimumReleaseAge": "7 days",

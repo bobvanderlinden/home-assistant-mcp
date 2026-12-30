@@ -13,7 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
-      - run: cargo fmt --check
-      - run: cargo clippy --locked --all-targets -- -D warnings
-      - run: cargo test --locked
+      - uses: cachix/install-nix-action@v32
+      - run: nix flake check --all-systems --no-build
+      - run: nix develop -c cargo fmt --check
+      - run: nix develop -c cargo clippy --locked --all-targets -- -D warnings
+      # Also runs the tests.
+      - run: nix build --print-build-logs
