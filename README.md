@@ -22,13 +22,14 @@ Errors from Home Assistant come back as tool errors with Home Assistant's
 message.
 
 It is written in Rust with [rmcp](https://github.com/modelcontextprotocol/rust-sdk)
-to use little memory: about 3 MB resident when idle, and about 17 MB after
-handling a 1.5 MB entity registry.
+to use little memory.
 
 ## Build
 
 ```sh
+nix build               # result/bin/home-assistant-mcp
 cargo build --release   # target/release/home-assistant-mcp
+cargo test
 ```
 
 ## Run

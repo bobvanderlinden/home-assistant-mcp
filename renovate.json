@@ -2,5 +2,30 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "nix": {
+    "enabled": true,
+    "minimumReleaseAge": null
+  },
+  "automerge": true,
+  "platformAutomerge": false,
+  "minimumReleaseAge": "7 days",
+  "schedule": [
+    "every weekend"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "every weekend"
+    ],
+    "minimumReleaseAge": null
+  },
+  "packageRules": [
+    {
+      "matchManagers": [
+        "cargo"
+      ],
+      "groupName": "cargo"
+    }
   ]
 }
